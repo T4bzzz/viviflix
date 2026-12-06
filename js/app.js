@@ -1,3 +1,25 @@
+function getProfileId() {
+  return localStorage.getItem("viviflix_profile");
+}
+
+function setProfileId(id) {
+  localStorage.setItem("viviflix_profile", id);
+}
+
+function getCurrentProfile() {
+  const id = getProfileId();
+  return PROFILES.find((p) => p.id === id) || null;
+}
+
+function avatarHtml(profile, size) {
+  return `
+    <div class="avatar-circle" style="background: linear-gradient(135deg, ${profile.colorFrom}, ${profile.colorTo})">
+      <span class="avatar-initials">${profile.initials}</span>
+      <img src="${profile.avatar}" alt="" onerror="this.style.display='none'" />
+    </div>
+  `;
+}
+
 function byLang(obj) {
   const lang = getLang();
   if (obj == null) return "";
@@ -22,6 +44,12 @@ function showToast(message) {
   window.__toastTimer = setTimeout(() => toast.classList.remove("toast-visible"), 2200);
 }
 
+function bindSound(el, { click = true, hover = true } = {}) {
+  if (!el) return;
+  if (hover) el.addEventListener("mouseenter", () => AudioEngine.playHover());
+  if (click) el.addEventListener("click", () => AudioEngine.playClick());
+}
+
 function cardHtml(series) {
   const title = byLang(series.title);
   const comingSoon = series.comingSoon;
@@ -35,12 +63,44 @@ function cardHtml(series) {
   `;
 }
 
+function renderProfiles() {
+  const app = document.getElementById("app");
+  app.innerHTML = `
+    <section class="profile-screen">
+      <h1>${t("whosWatching")}</h1>
+      <div class="profile-grid">
+        ${PROFILES.map(
+          (p) => `
+          <div class="profile-item" data-id="${p.id}">
+            ${avatarHtml(p)}
+            <span class="profile-name">${p.name}</span>
+          </div>
+        `
+        ).join("")}
+      </div>
+    </section>
+  `;
+
+  app.querySelectorAll(".profile-item").forEach((item) => {
+    bindSound(item, { click: false, hover: true });
+    item.addEventListener("click", () => {
+      AudioEngine.playIntro();
+      setProfileId(item.getAttribute("data-id"));
+      renderChrome();
+      navigate("#/");
+      render();
+    });
+  });
+}
+
 function renderHome() {
   const app = document.getElementById("app");
   const hero = HUGO_SERIES;
+  const profile = getCurrentProfile();
   app.innerHTML = `
     <section class="hero">
       <div class="hero-content">
+        ${profile ? `<p class="profile-greeting">${t("continueWatchingPrefix")}${profile.name}</p>` : ""}
         <h1 class="hero-title">${byLang(hero.title)}</h1>
         <p class="hero-tagline">${byLang(hero.tagline)}</p>
         <div class="hero-actions">
@@ -63,10 +123,13 @@ function renderHome() {
     </section>
   `;
 
+  bindSound(document.getElementById("hero-play"));
+  bindSound(document.getElementById("hero-info"));
   document.getElementById("hero-play").addEventListener("click", () => navigate(`#/series/${hero.id}`));
   document.getElementById("hero-info").addEventListener("click", () => navigate(`#/series/${hero.id}`));
 
   app.querySelectorAll(".card").forEach((card) => {
+    bindSound(card);
     card.addEventListener("click", () => {
       const id = card.getAttribute("data-id");
       const series = ALL_SERIES.find((s) => s.id === id);
@@ -126,7 +189,9 @@ function renderSeries(id) {
     </section>
   `;
 
-  document.getElementById("back-home").addEventListener("click", () => navigate("#/"));
+  const backBtn = document.getElementById("back-home");
+  bindSound(backBtn);
+  backBtn.addEventListener("click", () => navigate("#/"));
 }
 
 function renderSettings() {
@@ -149,8 +214,11 @@ function renderSettings() {
     </section>
   `;
 
-  document.getElementById("back-home").addEventListener("click", () => navigate("#/"));
+  const backBtn = document.getElementById("back-home");
+  bindSound(backBtn);
+  backBtn.addEventListener("click", () => navigate("#/"));
   app.querySelectorAll(".lang-btn").forEach((btn) => {
+    bindSound(btn);
     btn.addEventListener("click", () => {
       setLang(btn.getAttribute("data-lang"));
       renderChrome();
@@ -164,6 +232,16 @@ function renderChrome() {
   document.getElementById("nav-series-label").textContent = t("navSeries");
   document.getElementById("nav-settings-label").textContent = t("navSettings");
   document.getElementById("footer-disclaimer").textContent = t("footerDisclaimer");
+
+  const navProfile = document.getElementById("nav-profile");
+  const profile = getCurrentProfile();
+  if (profile) {
+    navProfile.innerHTML = `${avatarHtml(profile)}<span class="nav-profile-name">${profile.name}</span>`;
+    navProfile.style.display = "flex";
+    navProfile.title = t("switchProfile");
+  } else {
+    navProfile.style.display = "none";
+  }
 }
 
 function navigate(hash) {
@@ -175,7 +253,11 @@ function render() {
   const app = document.getElementById("app");
   app.classList.remove("fade-in");
 
-  if (hash.startsWith("#/series/")) {
+  if (!getProfileId() && hash !== "#/profiles") {
+    renderProfiles();
+  } else if (hash === "#/profiles") {
+    renderProfiles();
+  } else if (hash.startsWith("#/series/")) {
     const id = hash.replace("#/series/", "");
     renderSeries(id);
   } else if (hash === "#/settings") {
@@ -192,4 +274,10 @@ window.addEventListener("hashchange", render);
 window.addEventListener("DOMContentLoaded", () => {
   renderChrome();
   render();
+
+  const navProfile = document.getElementById("nav-profile");
+  bindSound(navProfile);
+  navProfile.addEventListener("click", () => navigate("#/profiles"));
+
+  document.querySelectorAll(".navlinks a").forEach((a) => bindSound(a, { click: true, hover: true }));
 });

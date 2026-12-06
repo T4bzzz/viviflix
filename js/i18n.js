@@ -15,6 +15,9 @@ const I18N = {
     settingsTitle: "Settings",
     settingsLanguage: "Language",
     settingsLanguageHint: "Changes the language for titles, descriptions and the interface.",
+    whosWatching: "Who's watching?",
+    switchProfile: "Switch profile",
+    continueWatchingPrefix: "Continue watching, ",
     footerDisclaimer: "Fan-made parody project. Not affiliated with Netflix, LetsHugo or xQWoqsik. All content is fictional.",
   },
   de: {
@@ -33,6 +36,9 @@ const I18N = {
     settingsTitle: "Einstellungen",
     settingsLanguage: "Sprache",
     settingsLanguageHint: "Ändert die Sprache für Titel, Beschreibungen und die Oberfläche.",
+    whosWatching: "Wer schaut gerade?",
+    switchProfile: "Profil wechseln",
+    continueWatchingPrefix: "Weiter schauen, ",
     footerDisclaimer: "Fan-gemachtes Parodie-Projekt. Keine offizielle Verbindung zu Netflix, LetsHugo oder xQWoqsik. Alle Inhalte sind fiktiv.",
   },
 };
