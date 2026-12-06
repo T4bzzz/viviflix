@@ -80,7 +80,7 @@ const ALL_SERIES = [HUGO_SERIES, ...OTHER_SERIES];
 // ablegen (z.B. assets/avatars/hugo.jpg) - wird automatisch zugeschnitten
 // (object-fit: cover). Ohne Datei wird der Farbkreis mit Initialen gezeigt.
 const PROFILES = [
-  { id: "hugo", name: "Hugo", initials: "H", colorFrom: "#f0167c", colorTo: "#6a0d7a", avatar: "assets/avatars/hugo.jpg" },
+  { id: "hugo", name: "Hugo", initials: "H", colorFrom: "#f0167c", colorTo: "#6a0d7a", avatar: "assets/avatars/hugo.png" },
   { id: "oksana", name: "Oksana", initials: "O", colorFrom: "#16c2f0", colorTo: "#1b2a6a", avatar: "assets/avatars/oksana.png" },
   { id: "t4bzzz", name: "t4bzzz", initials: "T", colorFrom: "#9d4edd", colorTo: "#240046", avatar: "assets/avatars/t4bzzz.webp" },
 ];
