@@ -269,6 +269,93 @@ body {
   color: var(--text-muted);
 }
 
+.card-hover-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0) 60%);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.15s, transform 0.15s;
+  pointer-events: none;
+}
+
+.card:hover .card-hover-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-hover-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.card-hover-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.card-hover-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.episode-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.episode-progress-bar {
+  height: 100%;
+  background: var(--accent);
+}
+
+.card-progress {
+  bottom: 0;
+}
+
+.search-row {
+  max-width: 1200px;
+}
+
+.search-empty {
+  color: var(--text-muted);
+}
+
+.nav-search {
+  background: var(--bg-card);
+  border: 1px solid #3a3a3a;
+  color: var(--text);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 13px;
+  width: 150px;
+  outline: none;
+}
+
+.nav-search::placeholder {
+  color: var(--text-muted);
+}
+
+.nav-search:focus {
+  border-color: var(--accent);
+}
+
 .series-hero {
   padding: 120px 40px 20px;
   max-width: 760px;
@@ -325,11 +412,13 @@ body {
 }
 
 .episode-thumb {
+  position: relative;
   flex: 0 0 120px;
   height: 68px;
   border-radius: 4px;
   background: var(--bg-card);
   background-image: linear-gradient(135deg, rgba(240, 22, 124, 0.35), rgba(106, 13, 122, 0.35));
+  overflow: hidden;
 }
 
 .episode-info {
@@ -520,5 +609,81 @@ footer {
 
   .hero-title {
     font-size: 36px;
+  }
+
+  .topnav {
+    flex-wrap: wrap;
+    row-gap: 10px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .nav-right {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+  }
+
+  .navlinks {
+    gap: 14px;
+    order: 2;
+  }
+
+  .navlinks a {
+    font-size: 12px;
+  }
+
+  .nav-search {
+    order: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+  }
+
+  .nav-profile {
+    order: 3;
+  }
+
+  .nav-profile-name {
+    display: none;
+  }
+
+  .row-title {
+    font-size: 17px;
+  }
+
+  .episode-row {
+    gap: 10px;
+  }
+
+  .episode-thumb {
+    flex: 0 0 90px;
+    height: 52px;
+  }
+
+  .episode-title {
+    font-size: 14px;
+  }
+
+  .episode-description {
+    display: none;
+  }
+
+  .profile-grid {
+    gap: 20px;
+  }
+
+  .profile-item {
+    width: 100px;
+  }
+
+  .profile-item .avatar-circle {
+    width: 90px;
+    height: 90px;
   }
 }

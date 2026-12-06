@@ -18,6 +18,11 @@ const I18N = {
     whosWatching: "Who's watching?",
     switchProfile: "Switch profile",
     continueWatchingPrefix: "Continue watching, ",
+    sectionContinue: "Continue Watching",
+    progressSavedToast: "Progress saved (simulated, no real video).",
+    searchPlaceholder: "Search series",
+    searchResultsPrefix: "Results for ",
+    searchEmpty: "No series found.",
     footerDisclaimer: "Fan-made parody project. Not affiliated with Netflix, LetsHugo or xQWoqsik. All content is fictional.",
   },
   de: {
@@ -39,6 +44,11 @@ const I18N = {
     whosWatching: "Wer schaut gerade?",
     switchProfile: "Profil wechseln",
     continueWatchingPrefix: "Weiter schauen, ",
+    sectionContinue: "Weiter schauen",
+    progressSavedToast: "Fortschritt gespeichert (simuliert, kein echtes Video).",
+    searchPlaceholder: "Serien suchen",
+    searchResultsPrefix: "Ergebnisse für ",
+    searchEmpty: "Keine Serie gefunden.",
     footerDisclaimer: "Fan-gemachtes Parodie-Projekt. Keine offizielle Verbindung zu Netflix, LetsHugo oder xQWoqsik. Alle Inhalte sind fiktiv.",
   },
 };
