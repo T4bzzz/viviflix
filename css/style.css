@@ -1,0 +1,406 @@
+:root {
+  --bg: #141414;
+  --bg-elevated: #1f1f1f;
+  --bg-card: #2a2a2a;
+  --text: #ffffff;
+  --text-muted: #b3b3b3;
+  --accent: #f0167c;
+  --accent-dark: #8c0d49;
+  --accent-gradient: linear-gradient(135deg, #f0167c 0%, #6a0d7a 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.logo {
+  font-family: "Bebas Neue", "Inter", sans-serif;
+  font-size: 28px;
+  letter-spacing: 1px;
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.topnav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.navlinks {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navlinks a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.navlinks a:hover {
+  color: var(--text);
+}
+
+#app {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+#app.fade-in {
+  opacity: 1;
+}
+
+.hero {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  background: var(--accent-gradient);
+  background-size: cover;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg) 0%, rgba(20, 20, 20, 0.2) 50%, rgba(20, 20, 20, 0.5) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  padding-top: 80px;
+}
+
+.hero-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 56px;
+  margin: 0 0 12px;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.hero-tagline {
+  font-size: 18px;
+  color: var(--text);
+  margin: 0 0 24px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  border: none;
+  border-radius: 4px;
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn-primary {
+  background: var(--text);
+  color: #111;
+}
+
+.btn-secondary {
+  background: rgba(109, 109, 110, 0.5);
+  color: var(--text);
+}
+
+.btn-back {
+  background: transparent;
+  color: var(--text-muted);
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.btn-back:hover {
+  color: var(--text);
+}
+
+.row {
+  padding: 32px 40px 0;
+}
+
+.row-title {
+  font-size: 20px;
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+
+.row-track {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  scrollbar-width: thin;
+}
+
+.card {
+  flex: 0 0 240px;
+  cursor: pointer;
+}
+
+.card-thumb {
+  position: relative;
+  height: 135px;
+  border-radius: 6px;
+  background: var(--accent-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+
+.card:hover .card-thumb {
+  transform: scale(1.06);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.card-coming-soon .card-thumb {
+  background: var(--bg-card);
+  opacity: 0.6;
+}
+
+.card-thumb-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.card-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  font-size: 10px;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 3px 6px;
+  border-radius: 3px;
+  color: var(--text-muted);
+}
+
+.series-hero {
+  padding: 120px 40px 20px;
+  max-width: 760px;
+}
+
+.series-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 40px;
+  margin: 0 0 8px;
+  letter-spacing: 1px;
+}
+
+.series-meta {
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.series-description {
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.seasons {
+  padding: 10px 40px 40px;
+  max-width: 900px;
+}
+
+.season-block {
+  margin-bottom: 36px;
+}
+
+.season-title {
+  font-size: 20px;
+  margin: 0 0 14px;
+  border-bottom: 1px solid #333;
+  padding-bottom: 10px;
+}
+
+.episode-row {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #262626;
+}
+
+.episode-number {
+  width: 28px;
+  flex: 0 0 28px;
+  font-size: 20px;
+  color: var(--text-muted);
+  text-align: center;
+  padding-top: 6px;
+}
+
+.episode-thumb {
+  flex: 0 0 120px;
+  height: 68px;
+  border-radius: 4px;
+  background: var(--bg-card);
+  background-image: linear-gradient(135deg, rgba(240, 22, 124, 0.35), rgba(106, 13, 122, 0.35));
+}
+
+.episode-info {
+  flex: 1;
+}
+
+.episode-title-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.episode-title {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.episode-duration {
+  color: var(--text-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.episode-description {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.settings {
+  padding: 120px 40px 40px;
+  max-width: 640px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid #333;
+}
+
+.settings-label {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.settings-hint {
+  color: var(--text-muted);
+  font-size: 13px;
+  max-width: 360px;
+}
+
+.lang-toggle {
+  display: flex;
+  background: var(--bg-card);
+  border-radius: 6px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lang-btn.active {
+  background: var(--accent);
+  color: var(--text);
+}
+
+footer {
+  text-align: center;
+  color: #555;
+  font-size: 12px;
+  padding: 20px 40px 40px;
+}
+
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 200;
+}
+
+#toast.toast-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 640px) {
+  .topnav,
+  .row,
+  .series-hero,
+  .seasons,
+  .settings {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .hero-title {
+    font-size: 36px;
+  }
+}
