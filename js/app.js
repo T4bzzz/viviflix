@@ -44,10 +44,10 @@ function showToast(message) {
   window.__toastTimer = setTimeout(() => toast.classList.remove("toast-visible"), 2200);
 }
 
+// Sounds sind vorerst deaktiviert (kuemmern wir uns spaeter wieder drum) -
+// bindSound bleibt als no-op stehen, damit die Aufrufstellen unveraendert sind.
 function bindSound(el, { click = true, hover = true } = {}) {
-  if (!el) return;
-  if (hover) el.addEventListener("mouseenter", () => AudioEngine.playHover());
-  if (click) el.addEventListener("click", () => AudioEngine.playClick());
+  // absichtlich leer
 }
 
 function cardHtml(series) {
@@ -84,7 +84,6 @@ function renderProfiles() {
   app.querySelectorAll(".profile-item").forEach((item) => {
     bindSound(item, { click: false, hover: true });
     item.addEventListener("click", () => {
-      AudioEngine.playIntro();
       setProfileId(item.getAttribute("data-id"));
       renderChrome();
       navigate("#/");
