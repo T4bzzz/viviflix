@@ -34,6 +34,8 @@ try {
           ".json" { "application/json" }
           ".svg"  { "image/svg+xml" }
           ".png"  { "image/png" }
+          ".webp" { "image/webp" }
+          ".wav"  { "audio/wav" }
           default { "application/octet-stream" }
         }
         $response.StatusCode = 200
